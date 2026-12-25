@@ -49,7 +49,7 @@ DISCLAIMER:
 
 #endif  /* _WIN32 */
 
-#if defined(__linux__)
+#if defined(__linux__)|| defined(__NetBSD__)
 #include <sys/select.h>
 #include <sys/socket.h>
 #include <ifaddrs.h>

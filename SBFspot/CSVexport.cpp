@@ -60,7 +60,7 @@ const std::string linebreak2txt(void)
     return "CR/LF";
 #endif
 
-#if defined (__linux__)
+#if defined (__linux__) || defined(__NetBSD__)
     return "LF";
 #endif
 }

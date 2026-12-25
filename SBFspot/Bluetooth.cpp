@@ -316,7 +316,7 @@ void bthClear()
 
 #endif /* _WIN32 */
 
-#if defined(__linux__)
+#if defined(__linux__) || defined(__NetBSD__)
 
 int bthConnect(const char *btAddr, const char *loc_btAddr)
 {

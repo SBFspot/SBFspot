@@ -61,11 +61,24 @@ typedef ULONGLONG BT_ADDR, *PBT_ADDR;
 
 #endif	/* _WIN32 */
 
-#if defined(__linux__)
+#if defined(__linux__) || defined(__NetBSD__)
 #include <sys/select.h>
 #include <sys/socket.h>
+#if defined(__linux__)
 #include <bluetooth/bluetooth.h>
 #include <bluetooth/rfcomm.h>
+#elif defined (__NetBSD__) 
+#include <netbt/bluetooth.h>
+#include <netbt/rfcomm.h>
+#define sockaddr_rc sockaddr_bt
+#define rc_family bt_family
+#define rc_channel bt_channel
+#define rc_bdaddr bt_bdaddr
+#include <bluetooth.h>
+#define str2ba(x,y) bt_aton((x),(y))
+#else
+#error where are bluetooth.h and rfcomm.h ?
+#endif
 #include <ifaddrs.h>
 #include <net/if.h>
 #include <netdb.h>

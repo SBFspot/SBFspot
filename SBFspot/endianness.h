@@ -38,6 +38,13 @@ DISCLAIMER:
 #if defined(__linux__)
 	//Fix Issue 106 (Raspberry Pi only)
 	#include <bluetooth/bluetooth.h>
+#elif defined(__NetBSD__) 
+#include <sys/endian.h>
+#define htobs(d) htole16(d)
+#define htobl(d) htole32(d)
+#define btohs(d) le16toh(d)
+#define btohl(d) le32toh(d)
+#define __BYTE_ORDER BYTE_ORDER 
 #elif !defined(__BYTE_ORDER) && (defined(_M_IX86) || defined(_M_X64))
 /* Intel x86 */
 #define __BIG_ENDIAN 4321

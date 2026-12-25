@@ -23,10 +23,10 @@ SRC_MYSQL  := $(SRC_NOSQL) db_MySQL.cpp db_MySQL_Export.cpp
 SRC_MARIADB:= $(SRC_MYSQL)
 
 CFLAGS     := -c -Wall -O2 -Wno-unused-local-typedefs -Wno-psabi
-INCDIR     :=
-LIBDIR     :=
-LIBS       := pthread bluetooth boost_date_time boost_system
-LDFLAGS    := -s
+INCDIR     := /usr/pkg/include
+LIBDIR     := /usr/pkg/lib
+LIBS       := pthread bluetooth boost_date_time # boost_system
+LDFLAGS    := -s -R$(LIBDIR)
 
 # Default Target = Install SQLite
 ifeq ($(MAKECMDGOALS),)
