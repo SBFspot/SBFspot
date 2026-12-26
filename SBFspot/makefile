@@ -26,7 +26,7 @@ CFLAGS     := -c -Wall -O2 -Wno-unused-local-typedefs -Wno-psabi
 INCDIR     := /usr/pkg/include
 LIBDIR     := /usr/pkg/lib
 LIBS       := pthread bluetooth boost_date_time # boost_system
-LDFLAGS    := -s -R$(LIBDIR)
+LDFLAGS    := -s
 
 # Default Target = Install SQLite
 ifeq ($(MAKECMDGOALS),)
@@ -116,7 +116,7 @@ $(OBJDIR)%.o: %.cpp
 	$(CXX) $^ $(CFLAGS) -o $@ $(addprefix -I,$(INCDIR))
 
 $(TARGET): $(OBJECTS)
-	$(LD) $^ $(LDFLAGS) -o $@ -Wl,-Bdynamic $(addprefix -l,$(LIBS)) $(addprefix -L,$(LIBDIR))
+	$(LD) $^ $(LDFLAGS) -o $@ -Wl,-Bdynamic $(addprefix -l,$(LIBS)) $(addprefix -L,$(LIBDIR)) $(addprefix -R,$(LIBDIR))
 
 cleanall:
 	$(CMD_RMDIR) nosql
