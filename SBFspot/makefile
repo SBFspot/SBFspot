@@ -115,8 +115,10 @@ endif
 $(OBJDIR)%.o: %.cpp
 	$(CXX) $^ $(CFLAGS) -o $@ $(addprefix -I,$(INCDIR))
 
+,:= ,
+
 $(TARGET): $(OBJECTS)
-	$(LD) $^ $(LDFLAGS) -o $@ -Wl,-Bdynamic $(addprefix -l,$(LIBS)) $(addprefix -L,$(LIBDIR)) $(addprefix -R,$(LIBDIR))
+	$(LD) $^ $(LDFLAGS) -o $@ -Wl,-Bdynamic $(addprefix -l,$(LIBS)) $(addprefix -L,$(LIBDIR)) $(addprefix -Wl$(,)-R,$(LIBDIR))
 
 cleanall:
 	$(CMD_RMDIR) nosql

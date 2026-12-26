@@ -105,8 +105,9 @@ $(OBJECTS): EXTRA_FLAGS := $(CFLAGS_OPT)
 $(OBJDIR)%.o: %.cpp
 	$(CXX) $^ $(CFLAGS) $(EXTRA_FLAGS) -o $@ $(addprefix -I,$(INCDIR))
 
+,:= ,
 $(TARGET): $(OBJECTS_NOOPT) $(OBJECTS)
-	$(LD) $^ $(LDFLAGS) -o $@ -Wl,-Bdynamic $(addprefix -l,$(LIBS)) $(addprefix -L,$(LIBDIR)) $(addprefix -R,$(LIBDIR))
+	$(LD) $^ $(LDFLAGS) -o $@ -Wl,-Bdynamic $(addprefix -l,$(LIBS)) $(addprefix -L,$(LIBDIR)) $(addprefix -Wl$(,)-R,$(LIBDIR))
 
 cleanall:
 	$(CMD_RMDIR) sqlite
