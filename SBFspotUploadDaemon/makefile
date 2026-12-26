@@ -28,8 +28,8 @@ SRC_MARIADB:= $(SRC_MYSQL)
 
 CFLAGS     := -c -Wall -Wno-unused-local-typedefs -Wno-psabi
 CFLAGS_OPT := -O2
-INCDIR     := ../SBFspot
-LIBDIR     :=
+INCDIR     := ../SBFspot /usr/pkg/include
+LIBDIR     := /usr/pkg/lib
 LIBS       := pthread curl
 LDFLAGS    := -s
 
@@ -103,10 +103,11 @@ OBJECTS_NOOPT := $(SRC_NOOPT:%.cpp=$(OBJDIR)%.o)
 $(OBJECTS): EXTRA_FLAGS := $(CFLAGS_OPT)
 
 $(OBJDIR)%.o: %.cpp
-	$(CXX) $^ $(CFLAGS) $(EXTRA_FLAGS) -o $@ -I$(INCDIR)
+	$(CXX) $^ $(CFLAGS) $(EXTRA_FLAGS) -o $@ $(addprefix -I,$(INCDIR))
 
+,:= ,
 $(TARGET): $(OBJECTS_NOOPT) $(OBJECTS)
-	$(LD) $^ $(LDFLAGS) -o $@ -Wl,-Bdynamic $(addprefix -l,$(LIBS)) $(addprefix -L,$(LIBDIR))
+	$(LD) $^ $(LDFLAGS) -o $@ -Wl,-Bdynamic $(addprefix -l,$(LIBS)) $(addprefix -L,$(LIBDIR)) $(addprefix -Wl$(,)-R,$(LIBDIR))
 
 cleanall:
 	$(CMD_RMDIR) sqlite

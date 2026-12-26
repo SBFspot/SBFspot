@@ -36,6 +36,8 @@ DISCLAIMER:
 
 #if defined(__linux__)
 #include "oslinux.h"   //Linux
+#elif defined(__NetBSD__)
+#include "osnetbsd.h"   //NetBSD
 #elif defined(_WIN32)
 #include "oswindows.h" //Windows 32
 #else

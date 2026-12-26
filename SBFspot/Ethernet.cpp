@@ -166,7 +166,7 @@ int ethClose()
 
 #endif
 
-#if defined(__linux__)
+#if defined(__linux__) || defined(__NetBSD__)
 int ethClose()
 {
     if (sock != 0)

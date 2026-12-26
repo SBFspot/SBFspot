@@ -23,9 +23,9 @@ SRC_MYSQL  := $(SRC_NOSQL) db_MySQL.cpp db_MySQL_Export.cpp
 SRC_MARIADB:= $(SRC_MYSQL)
 
 CFLAGS     := -c -Wall -O2 -Wno-unused-local-typedefs -Wno-psabi
-INCDIR     :=
-LIBDIR     :=
-LIBS       := pthread bluetooth boost_date_time boost_system
+INCDIR     := /usr/pkg/include
+LIBDIR     := /usr/pkg/lib
+LIBS       := pthread bluetooth boost_date_time # boost_system
 LDFLAGS    := -s
 
 # Default Target = Install SQLite
@@ -115,8 +115,10 @@ endif
 $(OBJDIR)%.o: %.cpp
 	$(CXX) $^ $(CFLAGS) -o $@ $(addprefix -I,$(INCDIR))
 
+,:= ,
+
 $(TARGET): $(OBJECTS)
-	$(LD) $^ $(LDFLAGS) -o $@ -Wl,-Bdynamic $(addprefix -l,$(LIBS)) $(addprefix -L,$(LIBDIR))
+	$(LD) $^ $(LDFLAGS) -o $@ -Wl,-Bdynamic $(addprefix -l,$(LIBS)) $(addprefix -L,$(LIBDIR)) $(addprefix -Wl$(,)-R,$(LIBDIR))
 
 cleanall:
 	$(CMD_RMDIR) nosql

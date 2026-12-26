@@ -40,7 +40,7 @@ DISCLAIMER:
 #if defined(_WIN32)
 #include "decoder.h"
 #endif
-#if defined(__linux__)
+#if defined(__linux__) || defined(__NetBSD__)
 #include <limits.h>
 #endif
 
@@ -84,7 +84,7 @@ char *rtrim(char *txt)
     return txt;
 }
 
-#if defined(__linux__)
+#if defined(__linux__) || defined(__NetBSD__)
 int get_tzOffset(/*OUT*/int *isDST)
 {
     time_t curtime;
@@ -237,7 +237,7 @@ char *FormatDouble(char *str, double value, int width, int precision, char decim
 
 /*
 //TODO: Implement this for Linux/Windows
-#if defined(__linux__)
+#if defined(__linux__) || defined(__NetBSD__)
 int getOSVersion(char *VersionString)
 {
     return 0;
@@ -285,7 +285,7 @@ std::string realpath(const char *path)
     return RealPath;
 #endif
 
-#if defined(__linux__)
+#if defined(__linux__) || defined(__NetBSD__)
     char pathbuf[PATH_MAX];
     pathbuf[0] = 0;
     if (realpath(path, pathbuf))
